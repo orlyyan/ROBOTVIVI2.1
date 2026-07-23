@@ -34,7 +34,7 @@ jobs:
           cp .pio/build/vivi_esp8266/firmware.elf salida/ViVi_Firmware_ESP8266.elf
 
       - name: Guardar BIN como artefacto
-        uses: actions/upload-artifact@v4
+       uses: actions/upload-artifact@v6
         with:
           name: ViVi-Firmware-Compilado
           path: salida/
