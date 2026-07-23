@@ -1,0 +1,40 @@
+name: Compilar Firmware ViVi ESP8266
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v6
+
+      - name: Instalar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Instalar PlatformIO
+        run: |
+          python -m pip install --upgrade pip
+          pip install platformio
+
+      - name: Compilar firmware ViVi
+        run: |
+          pio run -e vivi_esp8266
+
+      - name: Preparar archivos compilados
+        run: |
+          mkdir -p salida
+          cp .pio/build/vivi_esp8266/firmware.bin salida/ViVi_Firmware_ESP8266.bin
+          cp .pio/build/vivi_esp8266/firmware.elf salida/ViVi_Firmware_ESP8266.elf
+
+      - name: Guardar BIN como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: ViVi-Firmware-Compilado
+          path: salida/
