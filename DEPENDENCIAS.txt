@@ -1,0 +1,13 @@
+Objetivo: NodeMCU 1.0 / ESP-12E (ESP8266)
+Baudios: 115200
+Sistema de archivos: SPIFFS, mínimo recomendado 1 MB
+
+Bibliotecas:
+- Core Arduino para ESP8266
+- Adafruit PWM Servo Driver Library
+- Wire (incluida)
+- Servo (incluida)
+- FS/SPIFFS (incluida en el core ESP8266)
+- ESP8266WiFi, WiFiClient, WiFiUDP, ESP8266WebServer (incluidas en el core)
+
+Editor web y OTA se encuentran desactivados de forma predeterminada en System.h.

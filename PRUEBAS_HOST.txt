@@ -1,0 +1,29 @@
+ViVi Firmware 2.1 Industrial - pruebas realizadas
+
+1) Compilación sintáctica de todos los .cpp y del sketch
+   Opciones: -std=gnu++11 -Wall -Wextra -Wpedantic -Werror
+   Resultado: APROBADO
+
+2) Compilación de System.cpp con funciones opcionales
+   Macros: VIVI_ENABLE_WEB_EDITOR=1, VIVI_ENABLE_OTA_UPDATE=1
+   Resultado: APROBADO
+
+3) Enlace y ejecución del firmware completo con dobles Arduino/ESP8266
+   Sanitizadores: AddressSanitizer + UndefinedBehaviorSanitizer
+   Resultado: APROBADO
+
+4) Regresión de parser y almacenamiento
+   - comandos de dos caracteres, incluyendo minúsculas
+   - 0x2E = 46
+   - signo de 12 bits: FFF = -1, 800 = -2048
+   - cabecera de movimiento completa
+   - frame completo de 112 bytes
+   - ocho device_value conservados
+   Resultado: APROBADO
+
+5) Regresión de interpolación
+   - transición 0 ms = 1 paso
+   - transición 65,535 ms = 1,639 pasos
+   Resultado: APROBADO
+
+Nota: estas pruebas no sustituyen la compilación con el core real ESP8266 ni la validación sobre hardware.

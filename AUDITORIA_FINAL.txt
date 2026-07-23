@@ -1,0 +1,8 @@
+Fecha de empaquetado: 2026-07-16
+Archivos fuente: 25
+Líneas fuente: 5290
+delay(): 0
+Ticker: 0
+String: 4
+PROGMEM: 16
+pwm.setPWM(): 1
